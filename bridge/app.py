@@ -3,7 +3,15 @@ import time
 from fastapi import FastAPI, HTTPException, Query
 import yt_dlp
 
-app = FastAPI(title="Enigma2 YouTube Bridge")
+app = FastAPI(
+    title="Enigma2 YouTube Bridge",
+    telemetry={
+        "tracing": False,
+        "metrics": False,
+        "logs": False,
+        "operation_spans": False,
+    },
+)
 
 BASE_YDL_OPTS = {
     "quiet": True,
